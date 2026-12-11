@@ -72,6 +72,7 @@ export function CareerComparison({
                           aria-valuemin={0}
                           aria-valuemax={100}
                           aria-label={`${career.title} skill coverage`}
+                          aria-valuetext={`${coverage}% skill coverage, ${have.length} of ${career.requiredSkills.length} required skills matched`}
                         >
                           <div className="h-full rounded-full bg-primary" style={{ width: `${coverage}%` }} />
                         </div>

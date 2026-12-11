@@ -52,7 +52,12 @@ export function CareerCard({
         <p className="text-sm leading-relaxed text-pretty text-foreground/90">{career.whyRecommended}</p>
       </div>
 
-      <SkillOverlapBar required={career.requiredSkills} matching={have} />
+      <div className="flex flex-col gap-1">
+        <SkillOverlapBar required={career.requiredSkills} matching={have} />
+        <p className="sr-only">
+          Skill overlap for {career.title}: {have.length} of {career.requiredSkills.length} required skills matched.
+        </p>
+      </div>
 
       <dl className="flex flex-col gap-3">
         <SkillList label="Relevant existing skills" skills={have} tone="match" />
@@ -63,6 +68,7 @@ export function CareerCard({
         <Button
           variant={preferred ? 'secondary' : 'ghost'}
           aria-pressed={preferred}
+          aria-label={preferred ? `Remove ${career.title} as preferred career` : `Set ${career.title} as preferred career`}
           onClick={() => onTogglePreferred(career.id)}
         >
           <Star className={cn(preferred && 'fill-current')} aria-hidden="true" />

@@ -31,7 +31,8 @@ export const STUDENT_PROFILE = {
   ],
 } as const
 
-const PROFILE_SKILLS = new Set<string>(STUDENT_PROFILE.skills)
+const normalizeSkill = (skill: string) => skill.trim().toLowerCase()
+const PROFILE_SKILLS = new Set<string>(STUDENT_PROFILE.skills.map(normalizeSkill))
 
 export type RoadmapStage = { title: string; detail: string }
 
@@ -187,8 +188,8 @@ export const CAREER_RECOMMENDATIONS: CareerRecommendation[] = [
 ]
 
 export function getCareerCoverage(career: CareerRecommendation) {
-  const have = career.requiredSkills.filter((skill) => PROFILE_SKILLS.has(skill))
-  const missing = career.requiredSkills.filter((skill) => !PROFILE_SKILLS.has(skill))
+  const have = career.requiredSkills.filter((skill) => PROFILE_SKILLS.has(normalizeSkill(skill)))
+  const missing = career.requiredSkills.filter((skill) => !PROFILE_SKILLS.has(normalizeSkill(skill)))
   const coverage = Math.round((have.length / career.requiredSkills.length) * 100)
   return { have, missing, coverage }
 }

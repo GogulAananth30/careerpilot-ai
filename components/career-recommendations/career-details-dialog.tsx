@@ -71,7 +71,7 @@ export function CareerDetailsDialog({
             <DetailSection title="Suggested learning roadmap">
               <ol className="flex flex-col gap-2">
                 {career.roadmap.map((stage, index) => (
-                  <li key={stage.title} className="flex gap-3 rounded-lg border bg-card p-3">
+                  <li key={`${career.id}-${stage.title}`} className="flex gap-3 rounded-lg border bg-card p-3">
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-xs font-semibold text-secondary-foreground">
                       {index + 1}
                     </span>
@@ -101,7 +101,12 @@ export function CareerDetailsDialog({
 
             <DialogFooter>
               <DialogClose render={<Button variant="outline" />}>Close</DialogClose>
-              <Button variant={preferred ? 'secondary' : 'default'} aria-pressed={preferred} onClick={() => onTogglePreferred(career.id)}>
+              <Button
+                variant={preferred ? 'secondary' : 'default'}
+                aria-pressed={preferred}
+                aria-label={preferred ? `Remove ${career.title} as preferred career` : `Set ${career.title} as preferred career`}
+                onClick={() => onTogglePreferred(career.id)}
+              >
                 <Star className={cn(preferred && 'fill-current')} aria-hidden="true" />
                 {preferred ? 'Preferred career' : 'Set as preferred'}
               </Button>

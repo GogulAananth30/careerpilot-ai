@@ -29,7 +29,10 @@ export function CareerRecommendations() {
       if (!q) return true
       return (
         career.title.toLowerCase().includes(q) ||
-        career.requiredSkills.some((skill) => skill.toLowerCase().includes(q))
+        career.requiredSkills.some((skill) => skill.toLowerCase().includes(q)) ||
+        career.additionalSkills.some((skill) => skill.toLowerCase().includes(q)) ||
+        career.description.toLowerCase().includes(q) ||
+        career.category.toLowerCase().includes(q)
       )
     })
   }, [query, category])
@@ -66,7 +69,7 @@ export function CareerRecommendations() {
               aria-hidden="true"
             />
             <label htmlFor="career-search" className="sr-only">
-              Search careers by title or skill
+              Search careers by title, skill, description or category
             </label>
             <Input
               id="career-search"
@@ -101,7 +104,12 @@ export function CareerRecommendations() {
           </div>
         </div>
         {preferred ? (
-          <Button variant="ghost" size="sm" onClick={() => setPreferredId(null)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setPreferredId(null)}
+            aria-label={`Clear preferred career selection for ${preferred.title}`}
+          >
             Clear selection
           </Button>
         ) : (
