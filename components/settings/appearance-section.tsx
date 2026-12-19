@@ -6,6 +6,7 @@ import { SectionCard } from '@/components/shared/section-card'
 import { Separator } from '@/components/ui/separator'
 import { useTheme, type Theme } from '@/components/settings/theme-provider'
 import { cn } from '@/lib/utils'
+import { useEffect, useState } from 'react'
 
 type ThemeOption = {
   value: Theme
@@ -37,6 +38,11 @@ const THEME_OPTIONS: ThemeOption[] = [
 
 export function AppearanceSection() {
   const { theme, setTheme, resolvedTheme } = useTheme()
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   const handleSelect = (value: Theme) => {
     setTheme(value)
@@ -81,8 +87,14 @@ export function AppearanceSection() {
         <div className="flex items-center gap-2 text-sm">
           <span className="font-medium">Currently applied:</span>{' '}
           <span className="text-muted-foreground">
-            {resolvedTheme === 'dark' ? 'Dark' : 'Light'}
-            {theme === 'system' ? ' (system)' : ''}
+            {isMounted ? (
+              <>
+                {resolvedTheme === 'dark' ? 'Dark' : 'Light'}
+                {theme === 'system' ? ' (system)' : ''}
+              </>
+            ) : (
+              'Loading…'
+            )}
           </span>
         </div>
       </div>

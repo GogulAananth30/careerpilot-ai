@@ -21,6 +21,7 @@ const ThemeContext = createContext<ThemeContextType | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('system')
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light')
 
   // After hydration, read the saved theme from localStorage and apply it
   useEffect(() => {
@@ -33,11 +34,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     applyTheme(theme)
+    setResolvedTheme(resolveTheme(theme))
 
     if (theme === 'system') {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
       const handler = () => {
         applyTheme('system')
+        setResolvedTheme(resolveTheme('system'))
       }
       mediaQuery.addEventListener('change', handler)
       return () => mediaQuery.removeEventListener('change', handler)
@@ -48,8 +51,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     saveTheme(next)
     setThemeState(next)
   }, [])
-
-  const resolvedTheme = resolveTheme(theme)
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
