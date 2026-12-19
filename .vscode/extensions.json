@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "usernamehw.errorlens",
+    "eamodio.gitlens",
+    "ms-playwright.playwright",
+    "yoavbls.pretty-ts-errors",
+    "EditorConfig.EditorConfig"
+  ]
+}

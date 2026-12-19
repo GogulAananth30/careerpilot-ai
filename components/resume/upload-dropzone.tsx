@@ -72,6 +72,7 @@ export function UploadDropzone({
       </header>
 
       <div
+        aria-busy={analyzing}
         onDragOver={(e) => {
           e.preventDefault()
           setDragging(true)
@@ -80,7 +81,7 @@ export function UploadDropzone({
         onDrop={(e) => {
           e.preventDefault()
           setDragging(false)
-          accept(e.dataTransfer.files[0])
+          accept(e.dataTransfer.files?.[0])
         }}
         className={cn(
           'flex flex-col items-center gap-4 rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors',
