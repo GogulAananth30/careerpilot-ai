@@ -12,10 +12,12 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog'
 import { useToast } from '@/components/ui/toast'
 import { getStoredTheme } from '@/lib/theme'
+
+const PROFILE_STORAGE_KEY = 'career-pilot-profile'
+const SETTINGS_STORAGE_KEY = 'career-pilot-settings'
 
 function getStoredProfile(): unknown {
   if (typeof window === 'undefined') return null
@@ -115,9 +117,6 @@ export function PrivacySection() {
           </Button>
 
           <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger>
-              <button type="button" className="hidden" aria-hidden="true" />
-            </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Clear profile data</DialogTitle>
